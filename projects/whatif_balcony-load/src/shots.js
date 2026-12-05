@@ -67,19 +67,16 @@ function shot1({ makeStage }) {
 // 2. a balcony is just an outdoor floor: pip strolls from the room onto the balcony
 function shot2({ makeStage }) {
   const sc = st(makeStage);
-  const fl = at(rbox(3.6, 0.14, 2.6, mat(0xc7a47c, 0.8), 0.03), -1.8, -0.07, 0.6); sc.add(fl);
-  const wallM = mat(0xe6dcc8, 0.9); sc.add(at(rbox(0.2, 2.6, 2.6, wallM, 0.03), 0.0, 1.3, 0.6)); // dividing wall w/ door gap handled by gap below
-  sc.remove(sc.children[sc.children.length - 1]);
-  sc.add(at(rbox(0.2, 0.5, 1.2, wallM, 0.03), 0, 2.35, 0.6), at(rbox(0.2, 2.6, 0.7, wallM, 0.03), 0, 1.3, -0.35), at(rbox(0.2, 2.6, 0.7, wallM, 0.03), 0, 1.3, 1.55));
-  const bc = balcony(); bc.rotation.y = -Math.PI / 2; bc.position.set(0.1, 0, 0); sc.add(bc);
-  const lab = sign('= FLOOR?', 1.3, 0.35, { bg: '#ffd028', fg: '#1d1a24', fs: 46 }); lab.position.set(0.3, 2.5, 0.8); lab.scale.setScalar(0.001); sc.add(lab);
+  const fl = at(rbox(3.6, 0.14, 2.6, mat(0xc7a47c, 0.8), 0.03), -1.8, -0.07, 0.0); sc.add(fl);
+  const bc = balcony(); bc.rotation.y = Math.PI / 2; bc.position.set(0.1, 0, 0); sc.add(bc);
+  const lab = sign('= FLOOR?', 1.3, 0.35, { bg: '#ffd028', fg: '#1d1a24', fs: 46 }); lab.position.set(0.0, 2.5, 0.8); lab.scale.setScalar(0.001); sc.add(lab);
   const pip = makePip(PIP); sc.add(pip);
   const c = cam(40);
   return { scene: sc, camera: c, update(t) {
-    const u = range(t, 0.3, 2.6); pip.position.set(lerp(-1.4, 1.3, easeInOut(u)), 0, 0.6); pip.rotation.y = Math.PI / 2;
+    const u = range(t, 0.3, 2.6); pip.position.set(lerp(-1.1, 0.75, easeInOut(u)), 0, 0.0); pip.rotation.y = Math.PI / 2;
     pip.pose({ ...walkPose(t * 7, 0.4 * (1 - range(t, 2.4, 2.7)), 0.3) }); pip.face({ eye: 1.0, mouth: 0, brow: -0.2, smile: 0.7, look: [0.5, 0], blink: blink(t) });
     lab.scale.setScalar(0.001 + easeOut(range(t, 0.8, 1.2)) * 0.8); lab.position.y = 2.5 + Math.sin(t * 3) * 0.03;
-    place(c, [0.0, 2.2, 7.4], [0.0, 1.0, 0.6]);
+    place(c, [0.0, 2.0, 8.2], [0.0, 1.0, 0.0]);
     return { exposure: 1.1, bloom: 0.25 };
   } };
 }

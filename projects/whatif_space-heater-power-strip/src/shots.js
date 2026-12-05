@@ -101,8 +101,8 @@ function shot3({ makeStage }) {
 function shot4({ makeStage }) {
   const sc = st(makeStage, { sky: 0x3a3f5a, wall: 0x6b6f8a }); plight(sc, 0xff6a2a, 4, 6, [0, 1.0, 1.5]);
   const hh = heater(); hh.position.set(0, 0, 0.3); hh.scale.setScalar(1.5); sc.add(hh); guard(hh, 'heater');
-  const w = sign('1,500 W', 1.2, 0.35, { bg: '#e8553d', fg: '#fff', fs: 70 }); w.position.set(0, 2.15, 0.4); w.scale.setScalar(0.001); sc.add(w);
-  const a = sign('12.5 A', 1.1, 0.35, { bg: '#1c2230', fg: '#ffd028', fs: 70 }); a.position.set(0, 2.65, 0.4); a.scale.setScalar(0.001); sc.add(a);
+  const w = sign('1,500 W', 1.2, 0.35, { bg: '#e8553d', fg: '#fff', fs: 56 }); w.position.set(0, 2.15, 0.4); w.scale.setScalar(0.001); sc.add(w);
+  const a = sign('12.5 A', 1.1, 0.35, { bg: '#1c2230', fg: '#ffd028', fs: 56 }); a.position.set(0, 2.65, 0.4); a.scale.setScalar(0.001); sc.add(a);
   const c = cam(40);
   return { scene: sc, camera: c, update(t) {
     hh.glow(smooth(range(t, 0.1, 1.2))); hh.position.x = Math.sin(t * 40) * 0.004;

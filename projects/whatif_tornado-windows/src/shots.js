@@ -82,7 +82,7 @@ function shot3({ makeStage }) {
   const sc = studio(makeStage, { sky: STORM, floor: 0x5f7a52, wallOn: false });
   const hs = houseFront(); hs.position.set(0, 0, 0); hs.setDoor(0); sc.add(hs);
   const arrows = [[-1, 0], [1, 0], [0, 1]].map(([dx, dy], i) => { const a = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.6, 3), new THREE.MeshBasicMaterial({ color: 0xff3b3b, toneMapped: false })); a.rotation.z = dx ? -dx * Math.PI / 2 : 0; sc.add(a); return [a, dx, dy]; });
-  const bm = sign('BOOM?', 1.0, 0.35, { bg: '#e8553d', fg: '#fff', fs: 56 }); bm.position.set(0, 4.5, 0.5); sc.add(bm);
+  const bm = sign('BOOM?', 1.0, 0.35, { bg: '#e8553d', fg: '#fff', fs: 56 }); bm.position.set(0, 5.9, 0.5); sc.add(bm);
   const pip = makePip(PIP); pip.position.set(-1.6, 0, 2.2); pip.rotation.y = 0.4; sc.add(pip);
   const c = cam(42);
   return { scene: sc, camera: c, update(t) {
@@ -130,7 +130,7 @@ function shot5({ makeStage }) {
 // 6. leave the windows alone: the tornado opens them for you
 function shot6({ makeStage }) {
   const A = room_(makeStage); const T = outsideTornado(A, -0.4);
-  const pip = makePip(PIP); pip.position.set(1.0, 0, -2.0); pip.rotation.y = -0.4; A.scene.add(pip);
+  const pip = makePip(PIP); pip.position.set(0.6, 0, -2.0); pip.rotation.y = -0.4; A.scene.add(pip);
   const wl = windLines(10); wl.position.set(0, 0.2, -3.8); A.scene.add(wl);
   const c = cam(38);
   return { scene: A.scene, camera: c, update(t) {
@@ -139,7 +139,7 @@ function shot6({ makeStage }) {
     wl.visible = o > 0.1; wl.update(t * 2, -1.5, 1.5);
     const w = Math.sin(t * 8) * 0.25;
     pip.pose({ torso: [idle(t), 0, 0], lSh: [-1.0, 0, 0.9 + w], rSh: [-1.0, 0, -0.2], lEl: [-0.6, 0, 0], head: [0, -0.2, 0] }); pip.face({ eye: 1.2, mouth: 0.2, brow: 0.6, smile: -0.3, look: [-0.8, 0.2], blink: blink(t) });
-    place(c, [0.3, 1.5, lerp(3.8, 3.1, easeInOut(range(t, 0, 4.0)))], [-0.2, 1.5, -3.0]);
+    place(c, [0.1, 1.5, lerp(4.0, 3.4, easeInOut(range(t, 0, 4.0)))], [-0.1, 1.5, -3.0]);
     return { exposure: 1.0, bloom: 0.3 };
   } };
 }

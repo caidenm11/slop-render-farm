@@ -67,7 +67,7 @@ export function boxFan() {
   g.add(at(new THREE.Mesh(new THREE.CircleGeometry(0.235, 32), mat(0x2d3140, 0.6)), 0, 0.28, 0.082));
   g.blades = new THREE.Group(); g.blades.position.set(0, 0.28, 0.1); g.add(g.blades);
   for (let i = 0; i < 4; i++) { const b = rbox(0.2, 0.06, 0.012, mat(0x8fb8e8, 0.5), 0.01); b.position.set(0.11, 0, 0); const p = new THREE.Group(); p.rotation.z = i * Math.PI / 2; p.add(b); g.blades.add(p); }
-  g.blades.add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), mat(0xffffff, 0.4))).rotation.x = Math.PI / 2;
+  { const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 12), mat(0xffffff, 0.4)); hub.rotation.x = Math.PI / 2; g.blades.add(hub); }
   g.add(at(rbox(0.5, 0.05, 0.3, mat(0xf2f2ee, 0.5), 0.02), 0, 0.025, 0));
   return g;
 }

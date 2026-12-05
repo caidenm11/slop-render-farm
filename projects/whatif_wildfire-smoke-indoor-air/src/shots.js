@@ -196,7 +196,7 @@ function shot7({ makeStage }) {
   const fan = boxFan(); fan.position.set(0, 0, 0.6); fan.rotation.y = Math.PI; A.scene.add(fan);
   const old = filterPad(); fan.add(old); old.rotation.y = Math.PI; old.setDirty(1);
   const fresh = filterPad(); fan.add(fresh); fresh.rotation.y = Math.PI;
-  const ul = sign('UL', 0.34, 0.2, { bg: '#1c2230', fg: '#ffffff', fs: 70 }); ul.position.set(0.5, 0.95, 0.3); A.scene.add(ul); ul.scale.setScalar(0.001);
+  const ul = sign('UL', 0.34, 0.2, { bg: '#1c2230', fg: '#ffffff', fs: 70 }); ul.position.set(0.15, 1.15, 0.3); A.scene.add(ul); ul.scale.setScalar(0.001);
   const c = cam(36);
   return {
     scene: A.scene, camera: c,
@@ -204,7 +204,7 @@ function shot7({ makeStage }) {
       const out = easeInOut(range(t, 0.9, 1.7)), inn = easeOut(range(t, 1.7, 2.5));
       old.position.set(lerp(0, -1.5, out), 0.28, -0.12);
       fresh.position.set(lerp(1.5, 0, inn), 0.28, -0.12); fresh.visible = t > 1.6;
-      const pop = easeOut(range(t, 0.1, 0.5)); ul.scale.setScalar(0.001 + pop * 1.0); ul.position.y = 0.95 + Math.sin(t * 3) * 0.02;
+      const pop = easeOut(range(t, 0.1, 0.5)); ul.scale.setScalar(0.001 + pop * 0.8); ul.position.y = 1.15 + Math.sin(t * 3) * 0.02;
       const k = easeInOut(range(t, 0, 3.3));
       place(c, [lerp(0.5, 0.0, k), lerp(0.9, 0.7, k), lerp(3.4, 2.7, k)], [0.1, 0.5, 0.6]);
       return { exposure: 1.1, bloom: 0.25 };

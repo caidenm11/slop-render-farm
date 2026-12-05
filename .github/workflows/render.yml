@@ -1,0 +1,37 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      project: { description: "folder in projects/", required: true }
+      fps: { default: "30" }
+      chunks: { default: "6" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { idx: "${{ steps.m.outputs.idx }}" }
+    steps:
+      - id: m
+        run: echo "idx=$(python3 -c "import json;print(json.dumps(list(range(${{ inputs.chunks }}))))")" >> "$GITHUB_OUTPUT"
+  chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy: { matrix: { i: "${{ fromJson(needs.plan.outputs.idx) }}" }, fail-fast: true }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: node render.mjs "projects/${{ inputs.project }}" "part_$(printf %02d ${{ matrix.i }}).mp4" ${{ inputs.fps }} ${{ matrix.i }} ${{ inputs.chunks }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.i }}", path: "part_*.mp4", retention-days: 2 }
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", merge-multiple: true }
+      - run: ./mux.sh "projects/${{ inputs.project }}" "${{ inputs.project }}.mp4" $(ls part_*.mp4 | sort)
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ inputs.project }}", path: "${{ inputs.project }}.mp4", retention-days: 7 }

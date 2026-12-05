@@ -1,0 +1,2 @@
+{ "name": "slop-render-farm", "private": true, "type": "module",
+  "dependencies": { "playwright": "1.64.0", "three": "0.169.0", "@fontsource/montserrat": "5.1.0" } }

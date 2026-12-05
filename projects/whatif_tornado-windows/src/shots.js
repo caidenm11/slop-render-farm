@@ -100,7 +100,7 @@ function shot4({ makeStage }) {
   const h2 = houseFront(); h2.position.set(1.8, 0, 0); h2.scale.setScalar(0.5); h2.setDoor(0); sc.add(h2);
   const op = sign('WINDOW OPEN', 1.2, 0.3, { bg: '#2b6fd0', fg: '#fff', fs: 24 }); op.position.set(-1.7, 3.0, 0.3); sc.add(op);
   const cl = sign('WINDOW SHUT', 1.2, 0.3, { bg: '#5a6272', fg: '#fff', fs: 24 }); cl.position.set(1.7, 3.0, 0.3); sc.add(cl);
-  const eq = sign('SAME DAMAGE', 2.0, 0.35, { bg: '#e8553d', fg: '#fff', fs: 40 }); eq.position.set(0, 4.3, 0.5); eq.scale.setScalar(0.001); sc.add(eq);
+  const eq = sign('SAME DAMAGE', 2.0, 0.35, { bg: '#e8553d', fg: '#fff', fs: 34 }); eq.position.set(0, 4.3, 0.5); eq.scale.setScalar(0.001); sc.add(eq);
   const wl = windLines(16); sc.add(wl);
   const c = cam(44);
   return { scene: sc, camera: c, update(t) {
@@ -148,7 +148,7 @@ function shot7({ makeStage }) {
   const sc = studio(makeStage, { sky: STORM, floor: 0x5f7a52, wallOn: false });
   const cu = cutaway(); cu.position.set(0, 0.1, 0); sc.add(cu);
   const pip = makePip(PIP); pip.scale.setScalar(1.25); sc.add(pip);
-  const lab = sign('INNERMOST ROOM, LOWEST FLOOR', 2.6, 0.3, { bg: '#2b9a4a', fg: '#fff', fs: 26 }); lab.position.set(0, 6.2, 0.9); lab.scale.setScalar(0.001); sc.add(lab);
+  const lab = dynSign(2.2, 0.8, 640, (x, w, h) => { x.fillStyle = '#2b9a4a'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = 'bold 70px sans-serif'; x.textAlign = 'center'; x.fillText('INNERMOST ROOM', w / 2, 100); x.fillText('LOWEST FLOOR', w / 2, 190); }, '#2b9a4a'); lab.position.set(0, 6.4, 0.9); lab.scale.setScalar(0.001); sc.add(lab);
   const c = cam(44);
   return { scene: sc, camera: c, update(t) {
     const m = easeInOut(range(t, 0.5, 3.2));

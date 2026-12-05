@@ -25,7 +25,7 @@ export function timeline() {
   return dynSign(1.7, 0.9, 640, (x, w, h, a = 0, b = 0, flag = 0) => {
     x.fillStyle = '#f4f7fb'; x.fillRect(0, 0, w, h);
     x.fillStyle = '#cfd6e4'; x.fillRect(40, h * 0.5, w - 80, 14);
-    const mk = (px, col, lab, on) => { if (!on) return; x.fillStyle = col; x.beginPath(); x.arc(px, h * 0.5 + 7, 24, 0, 7); x.fill(); x.fillStyle = '#1d1a24'; x.font = 'bold 22px sans-serif'; x.textAlign = 'center'; x.fillText(lab, px, h * 0.5 - 40); };
+    const mk = (px, col, lab, on) => { if (!on) return; x.fillStyle = col; x.beginPath(); x.arc(px, h * 0.5 + 7, 24, 0, 7); x.fill(); x.fillStyle = '#1d1a24'; x.font = 'bold 30px sans-serif'; x.textAlign = 'center'; x.fillText(lab, px, h * 0.5 - 40); };
     mk(150, '#3d8bff', 'KEYS BACK', a); mk(450, '#ffb02e', 'ADDRESS IN WRITING', b);
     if (flag) { x.fillStyle = '#2b9a4a'; x.fillRect(450 - 4, h * 0.5 + 38, 8, 80); x.fillRect(450, h * 0.5 + 38, 120, 44); x.fillStyle = '#fff'; x.font = 'bold 30px sans-serif'; x.textAlign = 'left'; x.fillText('DAY 1', 460, h * 0.5 + 70); }
   }, '#f4f7fb');

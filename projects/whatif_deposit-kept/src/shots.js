@@ -168,18 +168,18 @@ function shot7({ makeStage }) {
 function shot8({ makeStage }) {
   const sc = st(makeStage, { wall: 0xdfe6f2 });
   const ct = counter(); ct.position.set(0.5, 0, -0.5); sc.add(ct);
-  const sg = sign('TENANCY BRANCH', 1.6, 0.3, { bg: '#1c2230', fg: '#fff', fs: 32 }); sg.position.set(0.5, 2.4, -1.0); sc.add(sg);
+  const sg = sign('TENANCY BRANCH', 1.4, 0.3, { bg: '#1c2230', fg: '#fff', fs: 24 }); sg.position.set(0.45, 2.4, -1.0); sc.add(sg);
   const clerk = makePip({ shirt: 0x2b9a4a, pants: 0x3a3f52, hair: 0x2a1a14 }); clerk.position.set(0.5, 0, -1.2); sc.add(clerk);
   const pip = makePip(PIP); pip.position.set(-0.7, 0, 0.6); pip.rotation.y = Math.PI * 0.75 + 0.0; sc.add(pip);
   const form = paper(); form.scale.setScalar(0.8); sc.add(form);
-  const ap = sign('APPLY', 0.8, 0.3, { bg: '#2b9a4a', fg: '#fff', fs: 70 }); ap.position.set(-0.05, 1.95, 0.2); ap.scale.setScalar(0.001); sc.add(ap);
+  const ap = sign('APPLY', 0.8, 0.3, { bg: '#2b9a4a', fg: '#fff', fs: 70 }); ap.position.set(-0.3, 2.7, 0.3); ap.scale.setScalar(0.001); sc.add(ap);
   const c = cam(42);
   return { scene: sc, camera: c, update(t) {
     const h = smooth(range(t, 0.3, 1.3));
     pip.rotation.y = 0.9; pip.pose({ torso: [idle(t), 0, 0], rSh: [-1.4 * h, 0.2, -0.2], rEl: [-0.3, 0, 0], lSh: [-0.2, 0, 0.3] }); pip.face({ eye: 1.0, mouth: 0, brow: -0.2, smile: 0.5, look: [0.9, 0], blink: blink(t) });
     form.position.set(lerp(-0.6, 0.2, h), 1.0, lerp(0.5, -0.1, h)); form.rotation.x = -0.3; form.rotation.y = 0.4;
     clerk.pose({ torso: [idle(t), 0, 0], lSh: [-0.2, 0, 0.3], rSh: [-0.2 - 1.0 * h, 0, -0.3] }); clerk.face({ eye: 1.0, mouth: 0, brow: -0.1, smile: 0.7, look: [-0.5, -0.2], blink: blink(t, 1) });
-    ap.scale.setScalar(0.001 + easeOut(range(t, 1.4, 1.8)) * 0.75);
+    ap.scale.setScalar(0.001 + easeOut(range(t, 1.4, 1.8)) * 0.6);
     place(c, [0.2, 1.5, lerp(6.4, 5.4, easeInOut(range(t, 0, 3.6)))], [0.2, 1.2, -0.3]);
     return { exposure: 1.15, bloom: 0.3 };
   } };

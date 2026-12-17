@@ -65,6 +65,7 @@ function draw(t) {
   const ca = fade(t, .8, 1.1), sw = fade(t, RS0, RS0 + .4);
   text(ctx, 'CAN RENT', 360, SLOT0 - 6, { font: 'RCBold', size: 14, color: CYAN, spacing: 1, align: 'right', alpha: ca * (1 - sw) });
   text(ctx, 'CAN OWN', 600, SLOT0 - 6, { font: 'RCBold', size: 14, color: PINK, spacing: 1, align: 'right', alpha: ca * (1 - sw) });
+  text(ctx, 'mortgage + costs / mo', 600, SLOT0 - 24, { font: 'RCBold', size: 12, color: '#ffb3d4', align: 'right', alpha: ca });
   text(ctx, 'RENT HALF AT', 360, SLOT0 - 6, { font: 'RCBold', size: 14, color: CYAN, spacing: 1, align: 'right', alpha: sw });
   text(ctx, 'OWN HALF AT', 600, SLOT0 - 6, { font: 'RCBold', size: 14, color: PINK, spacing: 1, align: 'right', alpha: sw });
   // top: hook -> budget counter -> payoff -> CTA

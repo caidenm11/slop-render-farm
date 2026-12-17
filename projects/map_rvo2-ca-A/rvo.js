@@ -66,8 +66,8 @@ function draw(t) {
   text(ctx, 'OWNING COSTS', 330, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, alpha: ca });
   text(ctx, 'EXTRA / MO', 600, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, align: 'right', alpha: ca });
   const hk = HOOKS[ALT] || HOOKS.A, ho = fade(t, .75, .95), end = fade(t, T_DONE + .1, T_DONE + .5), cta = fade(t, RS1 + .3, RS1 + .6);
-  if (ho < 1) { text(ctx, hk[0], W / 2, 150, { size: 60, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(3) });
-    text(ctx, hk[1], W / 2, 220, { size: 60, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(2.2) }); }
+  if (ho < 1) { text(ctx, hk[0], W / 2, 198, { size: 52, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(3) });
+    text(ctx, hk[1], W / 2, 252, { size: 52, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(2.2) }); }
   text(ctx, D.title, W / 2, 160, { size: 38, align: 'center', alpha: ho * (1 - fade(t, T_DONE - .3, T_DONE)), maxW: 680 });
   const e2 = end * (1 - fade(t, RS1, RS1 + .3));
   text(ctx, D.endLines[0], W / 2, 152, { size: 40, align: 'center', alpha: e2, maxW: 680 });

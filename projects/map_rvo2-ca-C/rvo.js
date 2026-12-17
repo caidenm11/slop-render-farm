@@ -13,7 +13,7 @@ function mcol(m, a = 1) {
   m = clamp(m, 1, 3); const i = m < 2 ? 0 : 1, u = m - STOPS[i][0], c0 = STOPS[i][1], c1 = STOPS[i + 1][1];
   return `rgba(${c0.map((v, j) => Math.round(v + (c1[j] - v) * u)).join(',')},${a})`;
 }
-const money = (v, cur = '$') => '+' + cur + fmtInt(v);
+const money = (v, cur = '$') => (v < 0 ? '−' : '+') + cur + fmtInt(Math.abs(v));
 const mult = v => v.toFixed(1) + '×';
 
 const SLOT0 = 262, SLOT = 186, HEADH = 40;
@@ -23,8 +23,8 @@ function makePanel(city, slot, opts = {}) {
   const lit = makeCanvas(), dim = makeCanvas();
   { const g = lit.getContext('2d'); g.globalCompositeOperation = 'lighter';
     const raw = makeCanvas(), r = raw.getContext('2d'); r.globalCompositeOperation = 'lighter';
-    for (const [x, y, m] of c.dots) if (m) { r.fillStyle = mcol(m, .36); r.beginPath(); r.arc(pr.x(x), pr.y(y), 1.0, 0, 7); r.fill(); }
-    g.filter = 'blur(5px)'; g.globalAlpha = .8; g.drawImage(raw, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); }
+    for (const [x, y, m] of c.dots) if (m) { r.fillStyle = mcol(m, .5); r.beginPath(); r.arc(pr.x(x), pr.y(y), 1.3, 0, 7); r.fill(); }
+    g.filter = 'blur(5px)'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); g.filter = 'blur(12px)'; g.globalAlpha = .6; g.drawImage(raw, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); }
   { const g = dim.getContext('2d'); g.fillStyle = 'rgba(143,163,192,.11)';
     for (const [x, y] of c.dots) { g.beginPath(); g.arc(pr.x(x), pr.y(y), 1, 0, 7); g.fill(); } }
   return { c, slot, top, rect, pr, lit, dim, ...opts };
@@ -50,8 +50,8 @@ function drawPanel(p, f, z, dy, t, rank) {
   const ra = fade(t, RS0 + .6, RS1);
   if (ra > 0) text(ctx, '#' + rank, 22, y0 + 32, { size: 28, color: mcol(c.ratio), alpha: ra });
   text(ctx, c.name, 22 + 50 * easeOutCubic(ra), y0 + 32, { size: 28, spacing: 1, shadow: 8, maxW: 290 - 50 * easeOutCubic(ra) });
-  text(ctx, mult(m), 330, y0 + 34, { size: 38, color: mcol(m), shadow: 8 });
-  text(ctx, money(g, c.cur), 600, y0 + 34, { size: 30, align: 'right', shadow: 8 });
+  const ka = fade(t, .8, 1.0); text(ctx, mult(m), 330, y0 + 34, { size: 38, color: mcol(m), shadow: 8, alpha: ka });
+  text(ctx, money(g, c.cur), 600, y0 + 34, { size: 30, align: 'right', shadow: 8, alpha: ka });
   if (p.note) text(ctx, p.note, r.x + 12, r.y + dy + r.h - 10, { font: 'RCBold', size: 17, color: '#fff', alpha: fade(t, T_DONE + .1, T_DONE + .5) * (1 - ra), shadow: 10 });
 }
 
@@ -60,16 +60,16 @@ const P = D.order.map((c, i) => makePanel(c, i, { note: (D.notes || {})[c] }));
 const RANKED = P.slice().sort((a, b) => b.c.ratio - a.c.ratio);
 function draw(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-  const z = 1 + .7 * (1 - easeOutCubic(t / 1.4)), f = t >= T_DONE ? 1 : .1 + .9 * easeInOut(t / T_DONE), mv = easeInOut(fade(t, RS0, RS1));
+  const z = 1 + .35 * (1 - easeOutCubic(t / 1.4)), f = t >= T_DONE ? 1 : .32 + .68 * easeOutCubic(t / T_DONE), mv = easeInOut(fade(t, RS0, RS1));
   for (const p of P) { const rk = RANKED.indexOf(p); drawPanel(p, f, z, (rk - p.slot) * SLOT * mv, t, rk + 1); }
   const ca = fade(t, .8, 1.1);
-  text(ctx, 'OWNING ÷ RENT', 330, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, alpha: ca });
-  text(ctx, 'EXTRA PER MONTH', 600, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, align: 'right', alpha: ca });
-  const hk = HOOKS[ALT] || HOOKS.A, ho = fade(t, .75, .95), end = fade(t, T_DONE + .1, T_DONE + .5), cta = fade(t, RS1 + .3, RS1 + .7);
+  text(ctx, 'OWNING COSTS', 330, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, alpha: ca });
+  text(ctx, 'EXTRA / MO', 600, SLOT0 - 4, { font: 'RCBold', size: 14, color: '#8f9bb0', spacing: 1, align: 'right', alpha: ca });
+  const hk = HOOKS[ALT] || HOOKS.A, ho = fade(t, .75, .95), end = fade(t, T_DONE + .1, T_DONE + .5), cta = fade(t, RS1 + .3, RS1 + .6);
   if (ho < 1) { text(ctx, hk[0], W / 2, 150, { size: 60, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(3) });
     text(ctx, hk[1], W / 2, 220, { size: 60, align: 'center', alpha: 1 - ho, maxW: 690, color: mcol(2.2) }); }
-  text(ctx, D.title, W / 2, 160, { size: 38, align: 'center', alpha: ho * (1 - end), maxW: 680 });
-  const e2 = end * (1 - cta);
+  text(ctx, D.title, W / 2, 160, { size: 38, align: 'center', alpha: ho * (1 - fade(t, T_DONE - .3, T_DONE)), maxW: 680 });
+  const e2 = end * (1 - fade(t, RS1, RS1 + .3));
   text(ctx, D.endLines[0], W / 2, 152, { size: 40, align: 'center', alpha: e2, maxW: 680 });
   text(ctx, D.endLines[1], W / 2, 196, { size: 40, align: 'center', alpha: e2, color: mcol(3), maxW: 680 });
   text(ctx, 'Which would you pick?', W / 2, 172, { size: 48, align: 'center', alpha: cta, maxW: 680 });

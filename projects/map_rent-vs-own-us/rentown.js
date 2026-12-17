@@ -24,7 +24,7 @@ for (const c of D.cities) { const k = Math.cos(c.centre[1] * Math.PI / 180); con
   const ex = Math.max(3, q(c.cells.map(h => Math.abs(h.x - c.centre[0]) * 111.32 * k), 0.93) + c.hex_km), ey = Math.max(3, q(c.cells.map(h => Math.abs(h.y - c.centre[1]) * 110.57), 0.93) + c.hex_km);
   c.rend = Math.max(ex, ey * (MAP.w / MAP.h)); }
 // exponential zoom (constant perceived speed), done at 80% of the segment
-function cam(c, u) { const e = easeInOut(clamp(u / 0.8)); return R0 * Math.pow(c.rend / R0, e); }
+function cam(c, u) { const v = clamp(u / 0.8), e = 1 - (1 - v) * (1 - v); return R0 * Math.pow(c.rend / R0, e); }
 function drawCity(c, tl, alpha) {
   const rv = cam(c, tl / SEG), s = (MAP.w * 0.5 - 14) / rv, k = Math.cos(c.centre[1] * Math.PI / 180);
   const px = x => CX + (x - c.centre[0]) * 111.32 * k * s, py = y => CY - (y - c.centre[1]) * 110.57 * s;

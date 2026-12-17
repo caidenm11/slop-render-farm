@@ -23,8 +23,8 @@ function makePanel(city, slot, opts = {}) {
   const lit = makeCanvas(), dim = makeCanvas();
   { const g = lit.getContext('2d'); g.globalCompositeOperation = 'lighter';
     const raw = makeCanvas(), r = raw.getContext('2d'); r.globalCompositeOperation = 'lighter';
-    for (const [x, y, m] of c.dots) if (m) { r.fillStyle = mcol(m, .5); r.beginPath(); r.arc(pr.x(x), pr.y(y), 1.3, 0, 7); r.fill(); }
-    g.filter = 'blur(5px)'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); g.filter = 'blur(12px)'; g.globalAlpha = .6; g.drawImage(raw, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); }
+    for (const [x, y, m] of c.dots) if (m) { r.fillStyle = mcol(m, .34); r.beginPath(); r.arc(pr.x(x), pr.y(y), 1.25, 0, 7); r.fill(); }
+    g.filter = 'blur(5px)'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); g.filter = 'blur(12px)'; g.globalAlpha = .4; g.drawImage(raw, 0, 0); g.filter = 'none'; g.globalAlpha = 1; g.drawImage(raw, 0, 0); }
   { const g = dim.getContext('2d'); g.fillStyle = 'rgba(143,163,192,.11)';
     for (const [x, y] of c.dots) { g.beginPath(); g.arc(pr.x(x), pr.y(y), 1, 0, 7); g.fill(); } }
   return { c, slot, top, rect, pr, lit, dim, ...opts };
